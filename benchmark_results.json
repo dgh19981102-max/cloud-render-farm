@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "workload": "720 frames (30s @ 24fps, 1920x1080)",
+    "speedup_factor": 6.6,
+    "local_wall_sec": 47.336,
+    "cloud_wall_sec": 7.176,
+    "local_projected_5min_sec": 473.36,
+    "cloud_projected_5min_sec": 71.76,
+    "time_saved_per_5min_video_sec": 401.6,
+    "cloud_hourly_rate_usd": 0.48,
+    "cost_per_5min_video_usd": 0.00957,
+    "videos_per_dollar": 104.5
+  },
+  "local": {
+    "label": "local_pc",
+    "cpu_model": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz",
+    "vcpus": 8,
+    "workers": 2,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "total_frames": 720,
+    "duration_sec": 30.0,
+    "wall_time_sec": 47.336,
+    "effective_fps": 15.21,
+    "projected_5min_sec": 473.36,
+    "hourly_rate_usd": 0.0,
+    "cost_per_5min_video_usd": 0.0,
+    "output_size_mb": 10.158
+  },
+  "cloud": {
+    "label": "cloud_vultr_16c",
+    "cpu_model": "AMD EPYC-Rome Processor",
+    "vcpus": 16,
+    "workers": 16,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "total_frames": 720,
+    "duration_sec": 30.0,
+    "wall_time_sec": 7.176,
+    "effective_fps": 100.34,
+    "projected_5min_sec": 71.76,
+    "hourly_rate_usd": 0.48,
+    "cost_per_5min_video_usd": 0.00957,
+    "output_size_mb": 9.548
+  }
+}

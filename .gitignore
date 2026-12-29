@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+bench_local_1080p.mp4
+bench_output.mp4

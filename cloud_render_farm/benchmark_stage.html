@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CloudRenderFarm — 1080p Stress Benchmark Stage</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #050811; color: #f8fafc;
+    font-family: 'DejaVu Sans', 'Segoe UI', system-ui, sans-serif;
+    position: relative;
+  }
+  canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .hud {
+    position: absolute; inset: 48px; z-index: 10;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .pill {
+    background: rgba(10,16,30,0.88); border: 2px solid #38bdf8;
+    padding: 12px 26px; border-radius: 999px; font-weight: 800; font-size: 22px;
+  }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .card {
+    background: rgba(12,18,32,0.86); border: 1.5px solid rgba(56,189,248,0.35);
+    border-radius: 20px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .lbl { color: #94a3b8; font-size: 16px; font-weight: 800; letter-spacing: 1.4px; }
+  .val { font-size: 56px; font-weight: 900; margin-top: 10px; color: #00f095; font-family: monospace; }
+  .bar-bg { width: 100%; height: 26px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+  .bar-fg { height: 100%; background: linear-gradient(90deg, #38bdf8, #00f095); }
+</style>
+</head>
+<body>
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <div class="hud">
+    <div class="top">
+      <div class="pill">CLOUDRENDERFARM // 1080P STRESS BENCHMARK</div>
+      <div class="pill" id="tc" style="border-color:#00e68a; color:#00f095;">FRAME 0000 / 0720</div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="lbl">RESOLUTION</div><div class="val" style="color:#38bdf8;">1080p</div></div>
+      <div class="card"><div class="lbl">PARTICLES</div><div class="val">160</div></div>
+      <div class="card"><div class="lbl">ELAPSED</div><div class="val" id="el">0.00s</div></div>
+      <div class="card"><div class="lbl">PROGRESS</div><div class="val" id="pr">0%</div></div>
+    </div>
+    <div class="bar-bg"><div class="bar-fg" id="bf" style="width:0%;"></div></div>
+  </div>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const tc = document.getElementById('tc');
+const el = document.getElementById('el');
+const pr = document.getElementById('pr');
+const bf = document.getElementById('bf');
+
+window.renderBenchFrame = function(frame, total, t, dur) {
+  ctx.fillStyle = '#050811';
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  // Heavy particle mesh + orbital glow stress workload
+  const pts = [];
+  for (let i = 0; i < 160; i++) {
+    const a = i * 0.39 + t * (0.4 + (i % 7) * 0.09);
+    const r = 140 + (i % 19) * 38 + Math.sin(t * 2.1 + i) * 28;
+    const x = 960 + Math.cos(a) * r * 1.42;
+    const y = 540 + Math.sin(a * 1.13) * r * 0.78;
+    pts.push([x, y]);
+  }
+  ctx.lineWidth = 1.2;
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < Math.min(pts.length, i + 10); j++) {
+      const dx = pts[i][0] - pts[j][0];
+      const dy = pts[i][1] - pts[j][1];
+      const d = Math.hypot(dx, dy);
+      if (d < 210) {
+        ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 210) * 0.35})`;
+        ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = (i % 3 === 0) ? '#00f095' : '#38bdf8';
+    ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 3.2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const pct = (frame / Math.max(1, total - 1)) * 100;
+  tc.textContent = `FRAME ${String(frame).padStart(4, '0')} / ${String(total).padStart(4, '0')}`;
+  el.textContent = `${t.toFixed(2)}s`;
+  pr.textContent = `${pct.toFixed(0)}%`;
+  bf.style.width = `${pct.toFixed(1)}%`;
+};
+</script>
+</body>
+</html>
